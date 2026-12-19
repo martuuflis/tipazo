@@ -4,6 +4,42 @@ Este documento dice **cómo debe funcionar** la app. El aspecto visual está en 
 
 ---
 
+---
+
+## 0. Fidelidad visual (OBLIGATORIO, leer antes que nada)
+
+Las maquetas de `design/pantallas/` son **exactamente** las pantallas de la pestaña «Final» del diseño. Son la fuente de verdad visual, **no el README**. La implementación actual se ha alejado de ellas y hay que corregirla.
+
+Reglas:
+
+1. **Portar, no reinterpretar.** Cada pantalla se construye copiando la estructura, las medidas, los colores, las tipografías, los textos y las posiciones de su maqueta. Se pueden pasar los estilos en línea a clases y tokens CSS, pero el resultado tiene que ser **idéntico píxel a píxel** a 390 × 844.
+2. **No inventar** elementos, botones, textos, iconos ni espaciados que no estén en la maqueta. Por ejemplo, en Dibujar el botón «◄ [carácter anterior]» (con borde, a la izquierda del rojo) solo aparece cuando hay un carácter anterior, como en `03`. En la A, que es el primero, no aparece (`02`). Si la lógica de §2–§9 necesita un elemento que no está dibujado, pregunta antes de añadirlo.
+3. **Textos literales.** Copia los textos tal cual están en la maqueta, mayúsculas, tildes y signos incluidos.
+4. **Comprobación visual obligatoria.** Para cada pantalla de la tabla de abajo:
+   - Abre la maqueta y la pantalla implementada en el mismo estado, con Playwright a 390 × 844.
+   - Saca una captura de las dos.
+   - Compáralas (diff de píxeles o una al lado de la otra) y corrige hasta que coincidan.
+   - Guarda las capturas en `design/check/` como `NN-maqueta.png`, `NN-app.png` y `NN-diff.png`.
+
+   No des una pantalla por terminada sin esta comprobación.
+
+| Maqueta | Estado de la app que hay que reproducir |
+|---|---|
+| `01-intro.html` | Intro sin progreso (animación en un fotograma fijo, usando `animation-delay` negativo y en pausa para que coincida) |
+| `02-dibujar-vacio.html` | Dibujar «A · MAYÚSCULA» sin trazo |
+| `03-dibujar-con-trazo.html` | Dibujar «g · minúscula» con un trazo de prueba |
+| `04-indice.html` | Índice abierto sobre Dibujar |
+| `05-probar-entrada.html` | Probar al entrar |
+| `06-probar-escribiendo.html` | Probar con el teclado abierto (simula la altura del teclado como en la maqueta) |
+| `07-probar-listo.html` | Probar después de «Listo» |
+| `08-descarga.html` | Descarga en móvil |
+| `09-nombre-editando.html` | Descarga editando el nombre |
+| `10-nombre-vacio.html` | Descarga con el nombre vacío |
+| `11-instalar-mac.html` | Hoja de instalación, Mac |
+| `12-instalar-windows.html` | Hoja de instalación, Windows |
+
+5. **Lo que sí se puede cambiar respecto a la maqueta:** el teclado dibujado (en la app es el del sistema), el trazo de ejemplo (en la app es el de la persona) y la fuente de vista previa (en la app es la generada; en la maqueta es Caveat). Todo lo demás, igual.
+
 ## 1. Principios
 
 - Sin cuentas y sin backend: todo ocurre en el navegador.
@@ -63,6 +99,7 @@ Intro ──Empezar──▶ Dibujar (primer carácter pendiente) ──Siguient
 - **Arriba, en la franja de la hoja:** la etiqueta del carácter, por ejemplo «A · MAYÚSCULA».
 - **Dentro de la cuadrícula:** solo el lienzo, las guías y las acciones a mano «deshacer» y «borrar», desactivadas (en gris) mientras no haya trazo.
 - **Abajo, fuera de la cuadrícula:**
+  - Botón con borde **«◄ [anterior]»** a la izquierda del rojo, que vuelve al carácter anterior en el orden. No aparece en la A.
   - Botón rojo **«Siguiente: B · mayúscula ►»**: guarda el carácter y avanza al siguiente **pendiente** según el orden del §2, saltándose los que ya están hechos. Está desactivado mientras el lienzo esté vacío.
   - En el último carácter pendiente, el botón pasa a ser **«Probar tu fuente ►»** y lleva a Probar.
   - Línea de progreso en mono: «MAYÚSCULAS 07/27 · 34/99 · 34 %».

@@ -21,40 +21,39 @@ function steps(system: System, fileName: string): (string | Node)[][] {
       ]
 }
 
-/** Hoja «Cómo instalarla» con selector Mac / Windows (pantallas 11 y 12). */
+/** «Cómo instalarla» (design/pantallas/11-instalar-mac.html y 12-instalar-windows.html). */
 export function openInstallSheet(fileName: string) {
-  let system: System = isMacLike() ? 'mac' : 'windows'
   const list = h('ol', { class: 'steps' })
   const tabs = (['mac', 'windows'] as System[]).map((s) =>
     h('button', { type: 'button', class: 'segmented__item', onclick: () => select(s) }, s === 'mac' ? 'Mac' : 'Windows'),
   )
-  const segmented = h('div', { class: 'segmented', role: 'group', 'aria-label': 'Sistema' }, ...tabs)
 
-  function select(s: System) {
-    system = s
-    tabs.forEach((t, i) => t.setAttribute('aria-pressed', String((i === 0 ? 'mac' : 'windows') === s)))
+  function select(system: System) {
+    tabs.forEach((t, i) => t.setAttribute('aria-pressed', String((i === 0 ? 'mac' : 'windows') === system)))
     list.replaceChildren(
       ...steps(system, fileName).map((parts, i) =>
-        h('li', null, h('span', { class: 'steps__n mono-label' }, String(i + 1).padStart(2, '0')), h('span', { class: 'steps__text' }, ...parts)),
+        h('li', null, h('span', { class: 'steps__n' }, String(i + 1).padStart(2, '0')), h('span', { class: 'steps__text' }, ...parts)),
       ),
     )
   }
-  select(system)
+  select(isMacLike() ? 'mac' : 'windows')
 
-  const done = h('button', { type: 'button', class: 'button-secondary' }, 'Entendido')
+  const content = h(
+    'div',
+    { class: 'overlay__content' },
+    h('h2', { class: 'overlay__title', id: 'it' }, 'Cómo instalarla'),
+    h('p', { class: 'overlay__subtitle install__subtitle' }, 'Se instala una vez y aparece en todas tus apps.'),
+    h('div', { class: 'segmented', role: 'group', 'aria-label': 'Sistema' }, ...tabs),
+    list,
+    h('p', { class: 'install__note' }, '¿Estás en el móvil? Compártela contigo y descárgala en el ordenador.'),
+  )
+  const done = h('button', { type: 'button', class: 'btn-secondary install__done' }, 'Entendido')
   const sheet = openSheet({
-    top: Math.min(300, Math.max(90, window.innerHeight - 560)),
+    top: Math.min(300, Math.max(60, window.innerHeight - 544)),
     label: 'Cómo instalarla',
-    title: 'Cómo instalarla',
-    subtitle: 'Se instala una vez y aparece en todas tus apps.',
-    body: h(
-      'div',
-      null,
-      segmented,
-      list,
-      h('p', { class: 'mono-label install-note' }, '¿Estás en el móvil? Compártela contigo y ábrela en el ordenador.'),
-    ),
-    footer: done,
+    content,
+    footer: h('div', { class: 'install__done-wrap' }, done),
   })
   done.addEventListener('click', sheet.close)
+  return { select }
 }

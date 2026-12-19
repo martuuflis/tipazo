@@ -1,191 +1,55 @@
-.intro {
-  display: flex;
-  flex-direction: column;
-}
+/* Animación de la intro: copiada de design/pantallas/01-intro.html */
 
-.intro__header {
-  flex: none;
-  padding: 54px 20px 0;
-  min-height: 246px;
-}
-
-.intro__brand {
-  margin: 0;
-  font-size: 22px;
-  line-height: 1.2;
-  font-style: italic;
-  color: var(--color-vermilion);
-}
-
-.intro__title {
-  margin: 20px 0 0;
-  font-size: 34px;
-  line-height: 1.12;
-  font-weight: 400;
-  color: var(--color-text-secondary);
-}
-
-.intro__lead {
-  margin: 10px 0 24px;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--color-text-secondary);
-}
-
-.intro__sheet {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.intro__stage {
-  position: relative;
-  flex: 1;
-  min-height: 200px;
-  margin: 1px 12px 0;
-}
-
-.intro__actions {
-  flex: none;
-  padding: 18px 12px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.intro__meta {
-  margin: 0;
-  height: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.intro__reset {
-  align-self: center;
-  min-height: 32px;
-}
-
-.intro__footer {
-  flex: none;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* --- Animación --- */
-
-.intro-deck {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-}
-
-.intro-page {
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-grid-bg);
-  background-image:
-    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
-  background-size: var(--grid-cell) var(--grid-cell);
-  background-position: -1px -1px;
-  box-shadow: 0 0 0 1px var(--color-grid-border);
-}
-
-.intro-page svg {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 210px;
-  height: 210px;
-  margin: -105px 0 0 -105px;
-  overflow: visible;
-}
-
-.intro-page path {
-  fill: none;
-  stroke: var(--color-vermilion);
-  stroke-width: 9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-
-.intro-ruled {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background-color: var(--color-sheet);
-  background-image: repeating-linear-gradient(180deg, transparent 0 98px, var(--color-ruled-line) 98px 99px);
-}
-
-.intro-ruled p {
-  margin: 0;
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 120px;
-  height: 99px;
-  text-align: center;
-  font-family: var(--font-hand);
-  font-size: 84px;
-  font-weight: 700;
-  line-height: 99px;
-  color: var(--color-vermilion);
-  white-space: nowrap;
-}
-
-.intro-ruled span {
-  color: transparent;
-}
-
-.intro-cursor {
-  display: inline-block;
-  width: 3px;
-  height: 66px;
-  margin: 0 -12px 0 9px;
-  vertical-align: -2px;
-  background: var(--color-ink);
-  visibility: hidden;
-  animation: intro-blink 1s step-end infinite;
-}
-
-@keyframes intro-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-
-.intro__stage.is-static .intro-page path {
-  stroke-dashoffset: 0;
-}
-
-.intro__stage.is-static .intro-cursor {
-  animation: none;
-}
-
-/* Pantallas bajas (p. ej. iPhone SE): cabecera más compacta para que quepa la animación */
-@media (max-height: 720px) {
-  .intro__header {
-    min-height: 0;
-    padding-top: 28px;
-  }
-
-  .intro__title {
-    margin-top: 12px;
-    font-size: 30px;
-  }
-
-  .intro__lead {
-    font-size: 15px;
-    margin-bottom: 16px;
-  }
-
-  .intro__actions {
-    padding-top: 10px;
-    gap: 6px;
-  }
-}
+.rx-stage{overflow:visible}
+.rx-deck{position:absolute;inset:0;z-index:2;animation:rxenter 28.92s linear infinite}
+@keyframes rxenter{0%{transform:translateX(112%);animation-timing-function:cubic-bezier(.65,0,.35,1)}3.458%,100%{transform:translateX(0)}}
+.rx-page{position:absolute;inset:0;background-color:#F8F7F5;background-image:linear-gradient(#E3E0DB 1px,transparent 1px),linear-gradient(90deg,#E3E0DB 1px,transparent 1px);background-size:26px 26px;background-position:-1px -1px;box-shadow:0 0 0 1px #D6D2CC}
+.rx-page path{fill:none;stroke:#D9472B;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.rx-test{position:absolute;inset:0;z-index:1;background-color:#F6F5F2;background-image:repeating-linear-gradient(180deg,transparent 0 98px,#C9C3BB 98px 99px)}
+.rx-test p{margin:0;position:absolute;left:0;right:0;top:120px;height:99px;text-align:center;font-family:Caveat,cursive;font-size:84px;font-weight:700;line-height:99px;color:#D9472B;white-space:nowrap}
+.rx-c{color:transparent}
+.rx-k{display:inline-block;width:3px;height:66px;margin:0 -12px 0 9px;vertical-align:-2px;background:#3B3632;visibility:hidden}
+@keyframes rxblink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes rxf0{0%,11.757%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}15.214%,100%{transform:translateX(-112%)}}
+.rxp0{z-index:6;animation:rxf0 28.92s linear infinite}
+@keyframes rxd0_0{0%,3.458%{stroke-dashoffset:1}6.414%,100%{stroke-dashoffset:0}}
+@keyframes rxd0_1{0%,6.570%{stroke-dashoffset:1}9.527%,100%{stroke-dashoffset:0}}
+@keyframes rxf1{0%,23.513%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}26.971%,100%{transform:translateX(-112%)}}
+.rxp1{z-index:5;animation:rxf1 28.92s linear infinite}
+@keyframes rxd1_0{0%,15.214%{stroke-dashoffset:1}18.171%,100%{stroke-dashoffset:0}}
+@keyframes rxd1_1{0%,18.327%{stroke-dashoffset:1}21.283%,100%{stroke-dashoffset:0}}
+@keyframes rxf2{0%,35.270%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}38.727%,100%{transform:translateX(-112%)}}
+.rxp2{z-index:4;animation:rxf2 28.92s linear infinite}
+@keyframes rxd2_0{0%,26.971%{stroke-dashoffset:1}29.927%,100%{stroke-dashoffset:0}}
+@keyframes rxd2_1{0%,30.083%{stroke-dashoffset:1}33.040%,100%{stroke-dashoffset:0}}
+@keyframes rxf3{0%,47.026%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}50.484%,100%{transform:translateX(-112%)}}
+.rxp3{z-index:3;animation:rxf3 28.92s linear infinite}
+@keyframes rxd3_0{0%,38.727%{stroke-dashoffset:1}41.684%,100%{stroke-dashoffset:0}}
+@keyframes rxd3_1{0%,41.840%{stroke-dashoffset:1}44.796%,100%{stroke-dashoffset:0}}
+@keyframes rxf4{0%,58.783%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}62.240%,100%{transform:translateX(-112%)}}
+.rxp4{z-index:2;animation:rxf4 28.92s linear infinite}
+@keyframes rxd4_0{0%,50.484%{stroke-dashoffset:1}56.397%,100%{stroke-dashoffset:0}}
+@keyframes rxf5{0%,70.539%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}73.997%,100%{transform:translateX(-112%)}}
+.rxp5{z-index:1;animation:rxf5 28.92s linear infinite}
+@keyframes rxd5_0{0%,62.240%{stroke-dashoffset:1}68.154%,100%{stroke-dashoffset:0}}
+@keyframes rxk0{0%,73.993%{visibility:hidden}73.997%,77.175%{visibility:visible}77.178%,100%{visibility:hidden}}
+.rxk0{animation:rxk0 28.92s step-end infinite,rxblink 1s step-end infinite}
+@keyframes rxc0{0%,3.454%{color:#D9472B}3.458%,77.175%{color:transparent}77.178%,100%{color:#D9472B}}
+@keyframes rxk1{0%,77.175%{visibility:hidden}77.178%,77.935%{visibility:visible}77.939%,100%{visibility:hidden}}
+.rxk1{animation:rxk1 28.92s step-end infinite,rxblink 1s step-end infinite}
+@keyframes rxc1{0%,3.454%{color:#D9472B}3.458%,77.935%{color:transparent}77.939%,100%{color:#D9472B}}
+@keyframes rxk2{0%,77.935%{visibility:hidden}77.939%,78.696%{visibility:visible}78.700%,100%{visibility:hidden}}
+.rxk2{animation:rxk2 28.92s step-end infinite,rxblink 1s step-end infinite}
+@keyframes rxc2{0%,3.454%{color:#D9472B}3.458%,78.696%{color:transparent}78.700%,100%{color:#D9472B}}
+@keyframes rxk3{0%,78.696%{visibility:hidden}78.700%,79.457%{visibility:visible}79.461%,100%{visibility:hidden}}
+.rxk3{animation:rxk3 28.92s step-end infinite,rxblink 1s step-end infinite}
+@keyframes rxc3{0%,3.454%{color:#D9472B}3.458%,79.457%{color:transparent}79.461%,100%{color:#D9472B}}
+@keyframes rxk4{0%,79.457%{visibility:hidden}79.461%,80.217%{visibility:visible}80.221%,100%{visibility:hidden}}
+.rxk4{animation:rxk4 28.92s step-end infinite,rxblink 1s step-end infinite}
+@keyframes rxc4{0%,3.454%{color:#D9472B}3.458%,80.217%{color:transparent}80.221%,100%{color:#D9472B}}
+@keyframes rxk5{0%,80.217%{visibility:hidden}80.221%,80.978%{visibility:visible}80.982%,100%{visibility:hidden}}
+.rxk5{animation:rxk5 28.92s step-end infinite,rxblink 1s step-end infinite}
+@keyframes rxc5{0%,3.454%{color:#D9472B}3.458%,80.978%{color:transparent}80.982%,100%{color:#D9472B}}
+@keyframes rxk6{0%,80.978%{visibility:hidden}80.982%,91.352%{visibility:visible}91.355%,100%{visibility:hidden}}
+.rxk6{animation:rxk6 28.92s step-end infinite,rxblink 1s step-end infinite}
+@media (prefers-reduced-motion: reduce){.rx-deck,.rx-page,.rx-page path,.rx-c,.rx-k{animation:none!important}.rx-page path{stroke-dashoffset:0}.rx-k{visibility:hidden!important}}

@@ -1,12 +1,13 @@
 import { h, prefersReducedMotion, sheetHoles } from './dom.ts'
 
 export interface SheetOptions {
-  /** Distancia desde arriba a la que empieza la hoja (deja ver la pantalla de debajo). */
+  /** Distancia desde arriba a la que empieza la hoja (la franja de arriba deja ver la pantalla). */
   top: number
+  /** Nombre accesible del diálogo. */
   label: string
-  title: string
-  subtitle?: string
-  body: HTMLElement
+  /** Contenido desplazable, debajo de la fila de agujeros. */
+  content: HTMLElement
+  /** Pie fijo dentro de la hoja (botón de cierre). */
   footer?: HTMLElement
   onClose?: () => void
 }
@@ -17,151 +18,137 @@ export interface SheetHandle {
 }
 
 /**
- * Hoja lisa que sube desde abajo (design/IMPLEMENTACION.md §4).
- * Se cierra con su botón, tocando el velo, deslizando hacia abajo o con Esc.
+ * Hoja lisa que sube por encima de la pantalla (IMPLEMENTACION.md §4; maquetas 04, 11 y 12).
+ * Se cierra con su botón, tocando la franja de arriba, deslizando hacia abajo o con Esc.
  */
 export function openSheet(opts: SheetOptions): SheetHandle {
   const previousFocus = document.activeElement as HTMLElement | null
   const host = document.querySelector<HTMLElement>('#app')!
 
   const veil = h('button', {
-    class: 'sheet-veil',
     type: 'button',
+    class: 'overlay__veil',
     'aria-label': 'Cerrar',
     style: { height: `${opts.top}px` },
   })
-  const titleId = `sheet-title-${Math.random().toString(36).slice(2, 8)}`
-  const header = h(
-    'div',
-    { class: 'sheet-dialog__grab' },
-    sheetHoles(),
-  )
-  const content = h(
-    'div',
-    { class: 'sheet-dialog__content' },
-    h('h2', { class: 'sheet-dialog__title', id: titleId }, opts.title),
-    opts.subtitle ? h('p', { class: 'sheet-dialog__subtitle' }, opts.subtitle) : null,
-    opts.body,
-  )
-  const dialog = h(
+  const grab = h('div', { class: 'overlay__grab' }, sheetHoles())
+  const body = h('div', { class: 'overlay__body' }, opts.content)
+  const sheet = h(
     'section',
     {
-      class: 'sheet sheet-dialog',
+      class: 'overlay__sheet',
       role: 'dialog',
       'aria-modal': 'true',
-      'aria-labelledby': titleId,
+      'aria-label': opts.label,
       tabindex: '-1',
       style: { top: `${opts.top}px` },
     },
-    header,
-    content,
-    opts.footer ? h('div', { class: 'sheet-dialog__footer' }, opts.footer) : null,
+    grab,
+    body,
+    opts.footer ?? null,
   )
-  const layer = h('div', { class: 'sheet-layer' }, veil, dialog)
+  const layer = h('div', { class: 'overlay' }, veil, sheet)
+  const behind = [...host.children] as HTMLElement[]
   host.append(layer)
-
-  // Lo de debajo queda inerte mientras la hoja está abierta.
-  const siblings = [...host.children].filter((el) => el !== layer) as HTMLElement[]
-  siblings.forEach((el) => el.setAttribute('inert', ''))
+  behind.forEach((el) => el.setAttribute('inert', ''))
 
   const reduce = prefersReducedMotion()
   if (!reduce) {
-    dialog.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], {
+    sheet.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], {
       duration: 350,
       easing: 'cubic-bezier(.2,.8,.2,1)',
     })
     veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350 })
   }
-  dialog.focus({ preventScroll: true })
+  sheet.focus({ preventScroll: true })
 
-  let closed = false
-  const close = () => {
-    if (closed) return
-    closed = true
-    document.removeEventListener('keydown', onKey)
-    window.removeEventListener('pointermove', onMove)
-    window.removeEventListener('pointerup', onUp)
-    window.removeEventListener('pointercancel', onUp)
-    const finish = () => {
-      layer.remove()
-      siblings.forEach((el) => el.removeAttribute('inert'))
-      previousFocus?.focus?.({ preventScroll: true })
-      opts.onClose?.()
-    }
-    if (reduce) return finish()
-    const current = getComputedStyle(dialog).transform
-    dialog
-      .animate([{ transform: current === 'none' ? 'translateY(0)' : current }, { transform: 'translateY(100%)' }], {
-        duration: 250,
-        easing: 'cubic-bezier(.4,0,1,1)',
-        fill: 'forwards',
-      })
-      .finished.then(finish)
-    veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' })
+  // Deslizar hacia abajo (desde los agujeros, o desde el contenido si está arriba del todo).
+  let startY = 0
+  let dy = 0
+  let dragging = false
+  const onDown = (e: PointerEvent) => {
+    const fromGrab = grab.contains(e.target as Node)
+    if (!fromGrab && (body.scrollTop > 0 || (e.target as HTMLElement).closest('button, a, input'))) return
+    dragging = true
+    startY = e.clientY
+    dy = 0
   }
-
+  const onMove = (e: PointerEvent) => {
+    if (!dragging) return
+    dy = Math.max(0, e.clientY - startY)
+    if (dy > 6) sheet.style.transform = `translateY(${dy}px)`
+  }
+  const onUp = () => {
+    if (!dragging) return
+    dragging = false
+    if (dy > 90) close()
+    else sheet.style.transform = ''
+  }
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'Escape') {
       e.preventDefault()
       close()
     }
   }
-  document.addEventListener('keydown', onKey)
-  veil.addEventListener('click', close)
-
-  // Deslizar hacia abajo desde la franja de agujeros (o el contenido, si está arriba del todo).
-  let startY = 0
-  let dragging = false
-  let dy = 0
-  const onDown = (e: PointerEvent) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return
-    const fromHeader = header.contains(e.target as Node)
-    if (!fromHeader && content.scrollTop > 0) return
-    if (!fromHeader && (e.target as HTMLElement).closest('button, a, input, textarea')) return
-    startY = e.clientY
-    dragging = true
-    dy = 0
-  }
-  const onMove = (e: PointerEvent) => {
-    if (!dragging) return
-    dy = Math.max(0, e.clientY - startY)
-    if (dy > 6) dialog.style.transform = `translateY(${dy}px)`
-  }
-  const onUp = () => {
-    if (!dragging) return
-    dragging = false
-    if (dy > 90) close()
-    else {
-      dialog.style.transform = ''
-    }
-  }
-  dialog.addEventListener('pointerdown', onDown)
+  sheet.addEventListener('pointerdown', onDown)
   window.addEventListener('pointermove', onMove)
   window.addEventListener('pointerup', onUp)
   window.addEventListener('pointercancel', onUp)
-  return { element: dialog, close }
+  document.addEventListener('keydown', onKey)
+  veil.addEventListener('click', () => close())
+
+  let closed = false
+  function close() {
+    if (closed) return
+    closed = true
+    window.removeEventListener('pointermove', onMove)
+    window.removeEventListener('pointerup', onUp)
+    window.removeEventListener('pointercancel', onUp)
+    document.removeEventListener('keydown', onKey)
+    const finish = () => {
+      layer.remove()
+      behind.forEach((el) => el.removeAttribute('inert'))
+      previousFocus?.focus?.({ preventScroll: true })
+      opts.onClose?.()
+    }
+    if (reduce) return finish()
+    const from = sheet.style.transform || 'translateY(0)'
+    veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' })
+    sheet
+      .animate([{ transform: from }, { transform: 'translateY(100%)' }], {
+        duration: 250,
+        easing: 'cubic-bezier(.4,0,1,1)',
+        fill: 'forwards',
+      })
+      .finished.then(finish)
+  }
+
+  return { element: sheet, close }
 }
 
-/** Hoja de confirmación sencilla con dos acciones. */
+/** Confirmación con dos acciones, con el mismo patrón de hoja. */
 export function confirmSheet(opts: {
   title: string
   text: string
   confirmLabel: string
-  cancelLabel?: string
+  cancelLabel: string
   extra?: HTMLElement
 }): Promise<boolean> {
   return new Promise((resolve) => {
     let result = false
-    const confirmBtn = h('button', { type: 'button', class: 'button-secondary button-secondary--danger' }, opts.confirmLabel)
-    const cancelBtn = h('button', { type: 'button', class: 'button-secondary' }, opts.cancelLabel ?? 'Cancelar')
-    const body = h('div', { class: 'confirm-body' }, h('p', { class: 'confirm-body__text' }, opts.text), opts.extra ?? null)
-    const footer = h('div', { class: 'stack' }, confirmBtn, cancelBtn)
+    const confirmBtn = h('button', { type: 'button', class: 'btn-secondary confirm__btn confirm__btn--danger' }, opts.confirmLabel)
+    const cancelBtn = h('button', { type: 'button', class: 'btn-secondary confirm__btn' }, opts.cancelLabel)
+    const content = h(
+      'div',
+      { class: 'overlay__content' },
+      h('h2', { class: 'overlay__title' }, opts.title),
+      h('p', { class: 'confirm__text' }, opts.text),
+      h('div', { class: 'confirm__actions' }, opts.extra ?? null, confirmBtn, cancelBtn),
+    )
     const sheet = openSheet({
-      top: Math.max(120, window.innerHeight - 420),
+      top: Math.max(100, window.innerHeight - 380),
       label: opts.title,
-      title: opts.title,
-      body,
-      footer,
+      content,
       onClose: () => resolve(result),
     })
     confirmBtn.addEventListener('click', () => {

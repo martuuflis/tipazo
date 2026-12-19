@@ -15,7 +15,7 @@ let cleanup: (() => void) | void
 
 function render() {
   // Cierra cualquier hoja abierta al cambiar de pantalla.
-  document.querySelectorAll('.sheet-layer').forEach((el) => el.remove())
+  document.querySelectorAll('.overlay').forEach((el) => el.remove())
   root.querySelectorAll('[inert]').forEach((el) => el.removeAttribute('inert'))
   cleanup?.()
 

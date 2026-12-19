@@ -4,70 +4,74 @@ import { TRACKING_MAX, TRACKING_MIN } from '../font/metrics.ts'
 import { debounce, loadPreviewFont } from '../font/preview.ts'
 import { h, sheetHoles } from '../ui/dom.ts'
 import { attachKeyboardBar } from '../ui/keyboard-bar.ts'
-import { openIndexSheet } from './index-sheet.ts'
 
-/** Probar (pantallas 05, 06 y 07): la frase de prueba escrita con la fuente generada. */
+/**
+ * Probar (design/pantallas/05-probar-entrada.html, 06-probar-escribiendo.html y 07-probar-listo.html).
+ * 05: al entrar. 06: escribiendo, con «Listo» encima del teclado. 07: después de «Listo».
+ */
 export function renderTest(root: HTMLElement) {
   const textarea = h('textarea', {
-    id: 'sample',
+    id: 't2',
     class: 'test__text',
     enterkeyhint: 'done',
-    autocapitalize: 'sentences',
     spellcheck: false,
-    rows: 6,
   })
   textarea.value = store.state.sampleText || DEFAULT_SAMPLE_TEXT
 
   const minus = h('button', { type: 'button', class: 'stepper__btn', 'aria-label': 'Juntar' }, '−')
   const plus = h('button', { type: 'button', class: 'stepper__btn', 'aria-label': 'Separar' }, '+')
-  const value = h('output', { class: 'stepper__value', 'aria-live': 'polite' })
-  const reset = h('button', { type: 'button', class: 'link-mono link-mono--small' }, 'Restablecer')
-  const glyphCount = h('span')
+  const value = h('output', { class: 'stepper__value' })
+  const reset = h('button', { type: 'button', class: 'stepper__reset' }, 'Restablecer')
+  const stepperLabel = h('div', { class: 'stepper__label' }, h('span', { class: 'stepper__title' }, 'Espacio entre letras'))
+  const metaRow = h('div', { class: 'meta-row' })
 
   const actions = h(
     'div',
     { class: 'test__actions' },
+    h('div', { class: 'stepper' }, stepperLabel, minus, value, plus),
     h(
       'div',
-      { class: 'stepper' },
-      h('div', { class: 'stepper__label' }, h('span', { class: 'mono-label mono-label--ink' }, 'Espacio entre letras'), reset),
-      minus,
-      value,
-      plus,
+      { style: { display: 'flex' } },
+      h('button', { type: 'button', class: 'btn-primary', onclick: () => go('descarga') }, 'FINALIZAR', h('span', { 'aria-hidden': 'true' }, '->')),
     ),
-    h(
-      'button',
-      { type: 'button', class: 'button-primary', onclick: () => go('descarga') },
-      'Descargar .otf',
-      h('span', { 'aria-hidden': 'true' }, '↓'),
-    ),
-    h(
-      'div',
-      { class: 'meta-row mono-label' },
-      h('button', { type: 'button', class: 'link-mono', onclick: () => go('dibujar') }, '◄ Seguir dibujando'),
-      glyphCount,
-      h(
-        'button',
-        { type: 'button', class: 'link-mono', onclick: () => openIndexSheet({ current: store.lastDrawn(), fromDraw: false }) },
-        'índice',
-      ),
-    ),
+    metaRow,
   )
 
-  const ruled = h('div', { class: 'test__ruled' }, h('label', { for: 'sample', class: 'visually-hidden' }, 'Texto de prueba'), textarea)
   const sheet = h(
     'section',
-    { class: 'sheet app-sheet test' },
+    { class: 'sheet' },
     sheetHoles(),
-    h('div', { class: 'sheet-label mono-label' }, 'Tu letra · toca el texto para escribir'),
-    ruled,
+    h('div', { class: 'sheet-label' }, 'Tu tipazo · toca el texto para escribir'),
+    h(
+      'div',
+      { class: 'test__ruled' },
+      h('label', { for: 't2', class: 'visually-hidden' }, 'Texto de prueba'),
+      textarea,
+    ),
     actions,
   )
-  root.replaceChildren(h('main', { class: 'screen' }, sheet))
+  const screen = h('main', { class: 'screen test' }, sheet)
+  root.replaceChildren(screen)
 
-  // Escribir: se ocultan las acciones y queda solo «Listo» encima del teclado.
-  textarea.addEventListener('focus', () => sheet.classList.add('is-typing'))
-  textarea.addEventListener('blur', () => sheet.classList.remove('is-typing'))
+  // 05 → 07: después de escribir aparece «Restablecer» y cambia la línea de enlaces.
+  let afterEditing = false
+  const glyphCount = h('span', null, '')
+  function renderMeta() {
+    if (afterEditing) {
+      if (!reset.isConnected) stepperLabel.append(reset)
+      metaRow.replaceChildren(
+        h('button', { type: 'button', class: 'link-mono', onclick: () => go('dibujar') }, '◄ Seguir dibujando'),
+      )
+    } else {
+      metaRow.replaceChildren(
+        glyphCount,
+        h('button', { type: 'button', class: 'link-mono', onclick: () => go('dibujar') }, '◄ volver a dibujar'),
+      )
+    }
+  }
+  renderMeta()
+
+  // Escribir: intro cierra el teclado en vez de saltar de línea.
   textarea.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault()
@@ -75,23 +79,26 @@ export function renderTest(root: HTMLElement) {
     }
   })
   textarea.addEventListener('input', () => store.update({ sampleText: textarea.value }))
-  const detachBar = attachKeyboardBar(textarea)
+  const detachBar = attachKeyboardBar(screen, textarea, () => {
+    afterEditing = true
+    renderMeta()
+  })
 
   // Deslizar hacia abajo sobre el texto también cierra el teclado.
-  let touchStartY: number | null = null
-  ruled.addEventListener('touchstart', (e) => (touchStartY = e.touches[0].clientY), { passive: true })
-  ruled.addEventListener(
+  let touchY: number | null = null
+  textarea.addEventListener('touchstart', (e) => (touchY = e.touches[0].clientY), { passive: true })
+  textarea.addEventListener(
     'touchmove',
     (e) => {
-      if (touchStartY !== null && document.activeElement === textarea && e.touches[0].clientY - touchStartY > 70) {
-        touchStartY = null
+      if (touchY !== null && document.activeElement === textarea && e.touches[0].clientY - touchY > 70) {
+        touchY = null
         textarea.blur()
       }
     },
     { passive: true },
   )
 
-  // Fuente en directo
+  // Fuente generada en directo (§8)
   let alive = true
   const applyFont = async () => {
     const { family, font } = await loadPreviewFont()
@@ -102,8 +109,7 @@ export function renderTest(root: HTMLElement) {
   const applyFontSoon = debounce(applyFont, 150)
 
   function setTracking(v: number) {
-    const t = Math.max(TRACKING_MIN, Math.min(TRACKING_MAX, v))
-    store.update({ tracking: t })
+    store.update({ tracking: Math.max(TRACKING_MIN, Math.min(TRACKING_MAX, v)) })
     refresh()
     applyFontSoon()
   }

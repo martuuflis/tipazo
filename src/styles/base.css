@@ -1,9 +1,4 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
+/* Sin box-sizing global: las maquetas usan content-box salvo donde lo dicen. */
 html,
 body {
   margin: 0;
@@ -16,7 +11,7 @@ body {
   background-size: 240px 240px;
   color: var(--color-ink);
   font-family: var(--font-serif);
-  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
 }
 
 a {
@@ -27,64 +22,14 @@ a:hover {
   color: var(--color-vermilion);
 }
 
-.mono-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: var(--mono-tracking);
-  text-transform: uppercase;
-  color: var(--color-text-mono);
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Hoja de carpeta de anillas que sube desde abajo */
-.sheet {
-  background: var(--color-sheet);
-  box-shadow: var(--color-sheet-shadow);
-  overflow: hidden;
-}
-
-.sheet__holes {
-  height: 52px;
-  padding: 0 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px dashed var(--color-sheet-perforation);
-}
-
-.sheet__holes span {
-  width: 13px;
-  height: 13px;
-  border-radius: 7px;
-  background: var(--color-sheet-hole);
-}
-
-.sheet__holes .sheet__slot {
-  width: 26px;
-}
-
-.button-primary {
-  height: 54px;
-  padding: 0 18px;
-  border-radius: 10px;
-  background: var(--color-vermilion);
-  color: var(--color-on-vermilion);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: var(--mono-tracking);
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
-.button-primary:hover {
-  color: var(--color-on-vermilion);
-  filter: brightness(1.05);
-}
-
-.button-primary:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 3px;
+button {
+  cursor: pointer;
 }

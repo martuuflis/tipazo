@@ -1,41 +1,41 @@
 import { h } from './dom.ts'
 
 /**
- * Barra fina con «Listo» encima del teclado del sistema, mientras un campo tiene el foco.
- * Se coloca con visualViewport para quedar justo encima del teclado en móvil.
+ * Mientras un campo tiene el foco: marca la pantalla con `is-typing`, mide el teclado del sistema
+ * (visualViewport) en la variable CSS --kb y muestra la barra fina con «Listo» encima (06, 09, 10).
  */
-export function attachKeyboardBar(field: HTMLInputElement | HTMLTextAreaElement, onDone?: () => void) {
-  const bar = h(
-    'div',
-    { class: 'keyboard-bar', hidden: true },
-    h('button', { type: 'button', class: 'keyboard-bar__done', onpointerdown: (e: Event) => e.preventDefault() }, 'Listo'),
-  )
-  document.body.append(bar)
+export function attachKeyboardBar(screen: HTMLElement, field: HTMLInputElement | HTMLTextAreaElement, onDone?: () => void) {
+  const app = document.querySelector<HTMLElement>('#app')!
+  const done = h('button', { type: 'button', class: 'keyboard-bar__done' }, 'Listo')
+  // Que pulsar «Listo» no quite el foco antes de tiempo en iOS.
+  done.addEventListener('pointerdown', (e) => e.preventDefault())
+  done.addEventListener('click', () => field.blur())
+  const bar = h('div', { class: 'keyboard-bar' }, done)
+  screen.append(bar)
 
-  const place = () => {
+  const measure = () => {
     const vv = window.visualViewport
-    const bottom = vv ? window.innerHeight - (vv.height + vv.offsetTop) : 0
-    bar.style.bottom = `${Math.max(0, bottom)}px`
+    if (!vv) return
+    const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop))
+    app.style.setProperty('--kb', `${kb}px`)
   }
-  const show = () => {
-    bar.hidden = false
-    place()
+  const onFocus = () => {
+    screen.classList.add('is-typing')
+    measure()
   }
-  const hide = () => {
-    bar.hidden = true
-  }
-  bar.querySelector('button')!.addEventListener('click', () => field.blur())
-  field.addEventListener('focus', show)
-  field.addEventListener('blur', () => {
-    hide()
+  const onBlur = () => {
+    screen.classList.remove('is-typing')
+    app.style.setProperty('--kb', '0px')
     onDone?.()
-  })
-  window.visualViewport?.addEventListener('resize', place)
-  window.visualViewport?.addEventListener('scroll', place)
+  }
+  field.addEventListener('focus', onFocus)
+  field.addEventListener('blur', onBlur)
+  window.visualViewport?.addEventListener('resize', measure)
+  window.visualViewport?.addEventListener('scroll', measure)
 
   return () => {
-    bar.remove()
-    window.visualViewport?.removeEventListener('resize', place)
-    window.visualViewport?.removeEventListener('scroll', place)
+    window.visualViewport?.removeEventListener('resize', measure)
+    window.visualViewport?.removeEventListener('scroll', measure)
+    app.style.setProperty('--kb', '0px')
   }
 }

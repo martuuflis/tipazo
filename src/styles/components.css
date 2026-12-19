@@ -1,6 +1,12 @@
-/* --- Estructura --- */
+/*
+ * Piezas comunes, con las medidas exactas de las maquetas (design/pantallas/, 390 × 844).
+ */
+
 #app {
+  /* Altura del teclado del sistema cuando está abierto (la pone keyboard.ts). */
+  --kb: 0px;
   position: relative;
+  width: 100%;
   max-width: 480px;
   height: 100dvh;
   margin: 0 auto;
@@ -12,251 +18,226 @@
   inset: 0;
 }
 
-.app-sheet {
+/* Hoja de carpeta de anillas */
+.sheet {
   position: absolute;
   left: 0;
   right: 0;
   top: 24px;
   bottom: 0;
-  display: flex;
-  flex-direction: column;
+  background: var(--color-sheet);
+  box-shadow: 0 -10px 30px rgba(59, 54, 50, 0.13), 0 -1px 0 rgba(59, 54, 50, 0.06);
+  overflow: hidden;
 }
 
-.sheet__holes .sheet__slots {
-  width: auto;
-  height: auto;
-  background: none;
+.holes {
+  height: 52px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px dashed var(--color-sheet-perforation);
+}
+
+.holes__hole {
+  width: 13px;
+  height: 13px;
+  border-radius: 7px;
+  background: var(--color-sheet-hole);
+}
+
+.holes__pair {
   display: flex;
   gap: 12px;
 }
 
-.sheet__holes .sheet__slots span {
+.holes__pair .holes__hole {
   width: 26px;
 }
 
 .sheet-label {
-  flex: none;
   height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.14em;
-  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-text-mono);
 }
 
-.grid-paper {
-  --cell: var(--grid-cell);
-  background-color: var(--color-grid-bg);
-  background-image:
-    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
-  background-size: var(--cell) var(--cell);
-  background-position: 0 0;
-  border: 1px solid var(--color-grid-border);
-}
-
-.mono-label--ink {
-  color: var(--color-ink);
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
+/* Botón principal rojo */
+.btn-primary {
+  flex: 1;
+  height: 54px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--color-vermilion);
+  color: var(--color-on-vermilion);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: var(--mono-tracking);
+  text-transform: uppercase;
+  text-decoration: none;
   white-space: nowrap;
 }
 
-.row {
-  display: flex;
-  gap: 8px;
+.btn-primary:disabled {
+  cursor: default;
 }
 
-.row > * {
-  flex: 1;
-}
-
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-/* --- Botones y enlaces --- */
-button {
-  font: inherit;
-  color: inherit;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.button-primary {
-  width: 100%;
-  border: none;
-  cursor: pointer;
-  flex: none;
-}
-
-.button-primary:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  filter: none;
-}
-
-.button-secondary {
-  height: 54px;
-  padding: 0 18px;
+/* Botón con borde */
+.btn-secondary {
+  box-sizing: border-box;
   border: 1px solid var(--color-button-secondary-border);
   border-radius: 10px;
   background: var(--color-button-secondary-bg);
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: var(--mono-tracking);
-  text-transform: uppercase;
   color: var(--color-ink);
-  cursor: pointer;
+  text-decoration: none;
   white-space: nowrap;
 }
 
-.button-secondary--split {
-  height: 48px;
-  padding: 0 14px;
-  justify-content: space-between;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-}
-
-.button-secondary--danger {
-  color: var(--color-vermilion);
-}
-
-.button-secondary:hover {
-  border-color: var(--color-text-mono);
-}
-
-.button-secondary:focus-visible,
-.link-mono:focus-visible,
-.hand-action:focus-visible,
-.index-cell:focus-visible,
-.stepper__btn:focus-visible,
-.segmented__item:focus-visible {
-  outline: 2px solid var(--color-vermilion);
-  outline-offset: 2px;
-}
-
+/* Enlaces en mono */
 .link-mono {
-  min-height: 44px;
+  height: 44px;
   padding: 0;
   border: none;
   background: none;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: var(--mono-tracking);
   text-transform: uppercase;
   color: var(--color-ink);
-  cursor: pointer;
-}
-
-.link-mono:hover {
-  color: var(--color-vermilion);
-}
-
-.link-mono:disabled {
-  color: #b9b2a9;
-  cursor: default;
-}
-
-.link-mono--small {
-  min-height: 0;
-  align-self: flex-start;
+  text-decoration: none;
 }
 
 .meta-row {
-  flex: none;
   height: 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: var(--mono-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-mono);
 }
 
-.meta-row--ink {
-  color: var(--color-ink);
+.visually-hidden {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
-/* Acciones escritas a mano dentro de la cuadrícula */
-.hand-action {
+:focus-visible {
+  outline: 2px solid var(--color-vermilion);
+  outline-offset: 2px;
+}
+
+/* Barra «Listo» encima del teclado (06, 09 y 10) */
+.keyboard-bar {
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - var(--kb) - 44px);
   height: 44px;
-  padding: 0 6px;
+  padding: 0 6px 0 18px;
+  border-top: 1px solid var(--color-sheet-perforation);
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: var(--mono-tracking);
+  text-transform: uppercase;
+  z-index: 20;
+}
+
+.is-typing .keyboard-bar {
+  display: flex;
+}
+
+.keyboard-bar__done {
+  height: 44px;
+  padding: 0 12px;
   border: none;
   background: none;
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-note);
-  font-size: 26px;
-  color: var(--color-ink);
-  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--color-vermilion);
 }
 
-.hand-action:disabled {
-  color: #b9b2a9;
-  cursor: default;
-}
-
-/* --- Hoja que sube (índice, instalar, confirmaciones) --- */
-.sheet-layer {
+/* --- Hojas que suben (índice, instalar, confirmaciones) --- */
+.overlay {
   position: absolute;
   inset: 0;
   z-index: 50;
 }
 
-.sheet-veil {
+.overlay__veil {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  border: none;
   padding: 0;
+  border: none;
   background: rgba(59, 54, 50, 0.06);
-  cursor: pointer;
 }
 
-.sheet-dialog {
+.overlay__sheet {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  display: flex;
-  flex-direction: column;
+  background: var(--color-sheet);
   box-shadow: 0 -10px 30px rgba(59, 54, 50, 0.16), 0 -1px 0 rgba(59, 54, 50, 0.06);
+  overflow: hidden;
   outline: none;
-  touch-action: pan-y;
 }
 
-.sheet-dialog__grab {
-  flex: none;
-  cursor: grab;
+.overlay__grab {
   touch-action: none;
 }
 
-.sheet-dialog__content {
-  flex: 1;
+.overlay__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 53px;
+  bottom: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 14px 20px 8px;
+  scrollbar-width: none;
 }
 
-.sheet-dialog__title {
+.overlay__body::-webkit-scrollbar {
+  display: none;
+}
+
+.overlay__content {
+  padding: 14px 20px 0;
+}
+
+.overlay__title {
   margin: 0;
   font-size: 26px;
   line-height: 1.15;
@@ -264,56 +245,39 @@ button {
   color: var(--color-text-secondary);
 }
 
-.sheet-dialog__subtitle {
+.overlay__subtitle {
   margin: 4px 0 12px;
   font-size: 15px;
   line-height: 1.4;
   color: var(--color-text-tertiary);
 }
 
-.sheet-dialog__footer {
-  flex: none;
-  padding: 10px 20px 18px;
-}
-
-.confirm-body__text {
-  margin: 8px 0 4px;
+/* Confirmación (no está en las maquetas: usa las mismas piezas que las hojas) */
+.confirm__text {
+  margin: 4px 0 14px;
   font-size: 16px;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--color-text-secondary);
 }
 
-/* --- Barra «Listo» encima del teclado --- */
-.keyboard-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  height: 44px;
-  padding: 0 16px;
+.confirm__actions {
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  background: #eae7e2;
-  border-top: 1px solid var(--color-rule);
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 18px;
 }
 
-.keyboard-bar[hidden] {
-  display: none;
-}
-
-.keyboard-bar__done {
-  height: 44px;
-  padding: 0 4px;
-  border: none;
-  background: none;
-  font-family: var(--font-mono);
-  font-size: 11px;
+.confirm__btn {
+  height: 52px;
+  justify-content: center;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: var(--mono-tracking);
   text-transform: uppercase;
+}
+
+.confirm__btn--danger {
   color: var(--color-vermilion);
-  cursor: pointer;
 }
 
 /* Miniaturas con el trazo de la persona */
@@ -326,17 +290,4 @@ button {
 
 .glyph-svg path {
   fill: var(--color-vermilion);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-  }
-}
-
-.sheet-dialog__footer > .button-secondary,
-.sheet-dialog__footer > .button-primary {
-  width: 100%;
 }

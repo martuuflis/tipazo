@@ -20,16 +20,16 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props | 
   return el
 }
 
+/** Fila de agujeros de la hoja de anillas. */
 export function sheetHoles() {
-  return h(
-    'div',
-    { class: 'sheet__holes', 'aria-hidden': 'true' },
-    h('span'),
-    h('span', { class: 'sheet__slots' }, h('span'), h('span')),
-    h('span'),
-    h('span', { class: 'sheet__slots' }, h('span'), h('span')),
-    h('span'),
-  )
+  const hole = () => h('span', { class: 'holes__hole' })
+  const pair = () => h('span', { class: 'holes__pair' }, hole(), hole())
+  return h('div', { class: 'holes', 'aria-hidden': 'true' }, hole(), pair(), hole(), pair(), hole())
+}
+
+/** Hoja de carpeta con agujeros y etiqueta en mono (cabecera de 93 px). */
+export function sheetHeader(label: string | Node) {
+  return [sheetHoles(), h('div', { class: 'sheet-label' }, label)]
 }
 
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
