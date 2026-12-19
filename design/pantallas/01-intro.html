@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Tipazo · Intro con animación</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Reenie+Beanie&amp;family=Caveat:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3B3632}a:hover{color:#D9472B}
+.rx-stage{overflow:visible}
+.rx-deck{position:absolute;inset:0;z-index:2;animation:rxenter 28.92s linear infinite}
+@keyframes rxenter{0%{transform:translateX(112%);animation-timing-function:cubic-bezier(.65,0,.35,1)}3.458%,100%{transform:translateX(0)}}
+.rx-page{position:absolute;inset:0;background-color:#F8F7F5;background-image:linear-gradient(#E3E0DB 1px,transparent 1px),linear-gradient(90deg,#E3E0DB 1px,transparent 1px);background-size:26px 26px;background-position:-1px -1px;box-shadow:0 0 0 1px #D6D2CC}
+.rx-page path{fill:none;stroke:#D9472B;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.rx-test{position:absolute;inset:0;z-index:1;background-color:#F6F5F2;background-image:repeating-linear-gradient(180deg,transparent 0 98px,#C9C3BB 98px 99px)}
+.rx-test p{margin:0;position:absolute;left:0;right:0;top:120px;height:99px;text-align:center;font-family:Caveat,cursive;font-size:84px;font-weight:700;line-height:99px;color:#D9472B;white-space:nowrap}
+.rx-c{color:transparent}
+.rx-k{display:inline-block;width:3px;height:66px;margin:0 -12px 0 9px;vertical-align:-2px;background:#3B3632;visibility:hidden}
+@keyframes rxblink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes rxf0{0%,11.757%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}15.214%,100%{transform:translateX(-112%)}}
+.rxp0{z-index:6;animation:rxf0 28.92s linear infinite}
+@keyframes rxd0_0{0%,3.458%{stroke-dashoffset:1}6.414%,100%{stroke-dashoffset:0}}
+@keyframes rxd0_1{0%,6.570%{stroke-dashoffset:1}9.527%,100%{stroke-dashoffset:0}}
+@keyframes rxf1{0%,23.513%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}26.971%,100%{transform:translateX(-112%)}}
+.rxp1{z-index:5;animation:rxf1 28.92s linear infinite}
+@keyframes rxd1_0{0%,15.214%{stroke-dashoffset:1}18.171%,100%{stroke-dashoffset:0}}
+@keyframes rxd1_1{0%,18.327%{stroke-dashoffset:1}21.283%,100%{stroke-dashoffset:0}}
+@keyframes rxf2{0%,35.270%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}38.727%,100%{transform:translateX(-112%)}}
+.rxp2{z-index:4;animation:rxf2 28.92s linear infinite}
+@keyframes rxd2_0{0%,26.971%{stroke-dashoffset:1}29.927%,100%{stroke-dashoffset:0}}
+@keyframes rxd2_1{0%,30.083%{stroke-dashoffset:1}33.040%,100%{stroke-dashoffset:0}}
+@keyframes rxf3{0%,47.026%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}50.484%,100%{transform:translateX(-112%)}}
+.rxp3{z-index:3;animation:rxf3 28.92s linear infinite}
+@keyframes rxd3_0{0%,38.727%{stroke-dashoffset:1}41.684%,100%{stroke-dashoffset:0}}
+@keyframes rxd3_1{0%,41.840%{stroke-dashoffset:1}44.796%,100%{stroke-dashoffset:0}}
+@keyframes rxf4{0%,58.783%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}62.240%,100%{transform:translateX(-112%)}}
+.rxp4{z-index:2;animation:rxf4 28.92s linear infinite}
+@keyframes rxd4_0{0%,50.484%{stroke-dashoffset:1}56.397%,100%{stroke-dashoffset:0}}
+@keyframes rxf5{0%,70.539%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}73.997%,100%{transform:translateX(-112%)}}
+.rxp5{z-index:1;animation:rxf5 28.92s linear infinite}
+@keyframes rxd5_0{0%,62.240%{stroke-dashoffset:1}68.154%,100%{stroke-dashoffset:0}}
+@keyframes rxk0{0%,73.993%{visibility:hidden}73.997%,77.175%{visibility:visible}77.178%,100%{visibility:hidden}}
+.rxk0{animation:rxk0 28.92s step-end infinite,rxblink 1s step-end infinite}
+@keyframes rxc0{0%,3.454%{color:#D9472B}3.458%,77.175%{color:transparent}77.178%,100%{color:#D9472B}}
+@keyframes rxk1{0%,77.175%{visibility:hidden}77.178%,77.935%{visibility:visible}77.939%,100%{visibility:hidden}}
+.rxk1{animation:rxk1 28.92s step-end infinite,rxblink 1s step-end infinite}
+@keyframes rxc1{0%,3.454%{color:#D9472B}3.458%,77.935%{color:transparent}77.939%,100%{color:#D9472B}}
+@keyframes rxk2{0%,77.935%{visibility:hidden}77.939%,78.696%{visibility:visible}78.700%,100%{visibility:hidden}}
+.rxk2{animation:rxk2 28.92s step-end infinite,rxblink 1s step-end infinite}
+@keyframes rxc2{0%,3.454%{color:#D9472B}3.458%,78.696%{color:transparent}78.700%,100%{color:#D9472B}}
+@keyframes rxk3{0%,78.696%{visibility:hidden}78.700%,79.457%{visibility:visible}79.461%,100%{visibility:hidden}}
+.rxk3{animation:rxk3 28.92s step-end infinite,rxblink 1s step-end infinite}
+@keyframes rxc3{0%,3.454%{color:#D9472B}3.458%,79.457%{color:transparent}79.461%,100%{color:#D9472B}}
+@keyframes rxk4{0%,79.457%{visibility:hidden}79.461%,80.217%{visibility:visible}80.221%,100%{visibility:hidden}}
+.rxk4{animation:rxk4 28.92s step-end infinite,rxblink 1s step-end infinite}
+@keyframes rxc4{0%,3.454%{color:#D9472B}3.458%,80.217%{color:transparent}80.221%,100%{color:#D9472B}}
+@keyframes rxk5{0%,80.217%{visibility:hidden}80.221%,80.978%{visibility:visible}80.982%,100%{visibility:hidden}}
+.rxk5{animation:rxk5 28.92s step-end infinite,rxblink 1s step-end infinite}
+@keyframes rxc5{0%,3.454%{color:#D9472B}3.458%,80.978%{color:transparent}80.982%,100%{color:#D9472B}}
+@keyframes rxk6{0%,80.978%{visibility:hidden}80.982%,91.352%{visibility:visible}91.355%,100%{visibility:hidden}}
+.rxk6{animation:rxk6 28.92s step-end infinite,rxblink 1s step-end infinite}
+@media (prefers-reduced-motion: reduce){.rx-deck,.rx-page,.rx-page path,.rx-c,.rx-k{animation:none!important}.rx-page path{stroke-dashoffset:0}.rx-k{visibility:hidden!important}}
+</style>
+</head>
+<body>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background-color: #F1F0EC; color: #3B3632; font-family: 'Libertinus Serif', 'Crimson Pro', Georgia, serif; background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC43IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPSIwIDAgMCAwIDAuMjQgMCAwIDAgMCAwLjIxIDAgMCAwIDAgMC4xOCAwIDAgMCAwLjIxIDAiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjbikiLz48L3N2Zz4=); background-size: 240px 240px;">
+  <p style="position: absolute; left: 20px; right: 20px; top: 54px; margin: 0; font-size: 22px; line-height: 1.2; font-style: italic; color: #D9472B">Tipazo</p>
+  <h1 style="position: absolute; left: 20px; right: 20px; top: 101px; margin: 0; font-size: 34px; line-height: 1.12; font-weight: 400; color: #4A443E">Tu letra hecha fuente</h1>
+  
+  
+  <section style="position: absolute; left: 0; right: 0; top: 270px; bottom: 0px; background: #F6F5F2; box-shadow: 0 -10px 30px rgba(59,54,50,0.13), 0 -1px 0 rgba(59,54,50,0.06); overflow: hidden">
+    <div aria-hidden="true" style="height: 52px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px dashed #D3CEC7"><span style="width: 13px; height: 13px; border-radius: 7px; background: #D9D5CF"></span><span style="display: flex; gap: 12px"><span style="width: 26px; height: 13px; border-radius: 7px; background: #D9D5CF"></span><span style="width: 26px; height: 13px; border-radius: 7px; background: #D9D5CF"></span></span><span style="width: 13px; height: 13px; border-radius: 7px; background: #D9D5CF"></span><span style="display: flex; gap: 12px"><span style="width: 26px; height: 13px; border-radius: 7px; background: #D9D5CF"></span><span style="width: 26px; height: 13px; border-radius: 7px; background: #D9D5CF"></span></span><span style="width: 13px; height: 13px; border-radius: 7px; background: #D9D5CF"></span></div>
+    <div style="height: 40px; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #8A837B">Letra a letra</div>
+    <div style="position: absolute; left: 12px; right: 12px; top: 93px; bottom: 184px; box-sizing: border-box">
+      
+      <div class="rx-stage" role="img" aria-label="Animación: se dibuja Tipazo letra a letra y después se escribe Tipazo con la fuente" style="position: absolute; inset: 0">
+        <div class="rx-test" aria-hidden="true"><p><i class="rx-k rxk0"></i><span class="rx-c" style="animation: rxc0 28.92s step-end infinite">T</span><i class="rx-k rxk1"></i><span class="rx-c" style="animation: rxc1 28.92s step-end infinite">i</span><i class="rx-k rxk2"></i><span class="rx-c" style="animation: rxc2 28.92s step-end infinite">p</span><i class="rx-k rxk3"></i><span class="rx-c" style="animation: rxc3 28.92s step-end infinite">a</span><i class="rx-k rxk4"></i><span class="rx-c" style="animation: rxc4 28.92s step-end infinite">z</span><i class="rx-k rxk5"></i><span class="rx-c" style="animation: rxc5 28.92s step-end infinite">o</span><i class="rx-k rxk6"></i></p></div>
+        <div class="rx-deck">
+        <div class="rx-page rxp5" aria-hidden="true">
+          <svg viewBox="1.0 20.5 200 200" width="210" height="210" style="position: absolute; left: 50%; top: 50%; margin: -105px 0 0 -105px; overflow: visible"><path pathLength="1" d="M104 92 C74 87 67 149 98 152 C129 155 133 97 104 92" style="animation: rxd5_0 28.92s ease-in-out infinite"></path></svg>
+        </div><div class="rx-page rxp4" aria-hidden="true">
+          <svg viewBox="2.0 21.0 200 200" width="210" height="210" style="position: absolute; left: 50%; top: 50%; margin: -105px 0 0 -105px; overflow: visible"><path pathLength="1" d="M74 94 Q100 90 127 93 Q100 122 73 151 Q102 147 131 152" style="animation: rxd4_0 28.92s ease-in-out infinite"></path></svg>
+        </div><div class="rx-page rxp3" aria-hidden="true">
+          <svg viewBox="4.0 21.0 200 200" width="210" height="210" style="position: absolute; left: 50%; top: 50%; margin: -105px 0 0 -105px; overflow: visible"><path pathLength="1" d="M128 104 C112 84 78 90 76 121 C74 152 112 157 127 130" style="animation: rxd3_0 28.92s ease-in-out infinite"></path><path pathLength="1" d="M129 93 Q126 126 133 152" style="animation: rxd3_1 28.92s ease-in-out infinite"></path></svg>
+        </div><div class="rx-page rxp2" aria-hidden="true">
+          <svg viewBox="5.5 39.0 200 200" width="210" height="210" style="position: absolute; left: 50%; top: 50%; margin: -105px 0 0 -105px; overflow: visible"><path pathLength="1" d="M80 92 Q78 140 77 190" style="animation: rxd2_0 28.92s ease-in-out infinite"></path><path pathLength="1" d="M82 106 C94 86 132 88 133 119 C134 150 100 157 80 141" style="animation: rxd2_1 28.92s ease-in-out infinite"></path></svg>
+        </div><div class="rx-page rxp1" aria-hidden="true">
+          <svg viewBox="0.5 11.0 200 200" width="210" height="210" style="position: absolute; left: 50%; top: 50%; margin: -105px 0 0 -105px; overflow: visible"><path pathLength="1" d="M101 94 Q99 122 101 152" style="animation: rxd1_0 28.92s ease-in-out infinite"></path><path pathLength="1" d="M100 70 l0.6 0.6" style="animation: rxd1_1 28.92s ease-in-out infinite"></path></svg>
+        </div><div class="rx-page rxp0" aria-hidden="true">
+          <svg viewBox="1.5 1.0 200 200" width="210" height="210" style="position: absolute; left: 50%; top: 50%; margin: -105px 0 0 -105px; overflow: visible"><path pathLength="1" d="M55 58 Q100 50 148 55" style="animation: rxd0_0 28.92s ease-in-out infinite"></path><path pathLength="1" d="M101 57 Q98 105 101 152" style="animation: rxd0_1 28.92s ease-in-out infinite"></path></svg>
+        </div>
+        </div>
+      </div>
+      
+      
+    </div>
+    <div style="position: absolute; left: 12px; right: 12px; bottom: 0px; height: 184px; box-sizing: border-box; padding: 18px 0 0; display: flex; flex-direction: column; gap: 10px">
+      <p style="margin: 0; height: 18px; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #8A837B">99 caracteres · 10 MINUTOS</p>
+      <div style="display: flex"><a href="02-dibujar-vacio.html" style="flex: 1; height: 54px; padding: 0 18px; border-radius: 10px; background: #D9472B; color: #FFFDF8; display: flex; align-items: center; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; font-size: 13px; font-weight: 500; text-decoration: none">Empezar a dibujar <span aria-hidden="true">►</span></a></div>
+      
+    </div>
+  </section>
+<p style="font-family: 'Libertinus Serif', 'Crimson Pro', Georgia, serif; position: absolute; left: 20px; top: 149px; margin: 0; font-size: 16px; line-height: 1.5; color: #4A443E; width: 350px; box-sizing: border-box">Tu letra siempre ha tenido estilo; ahora va a tener tipografía. Dibuja cada carácter y presume de tipazo en cualquier app.</p><div style="height: 44px; display: flex; align-items: center; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #8A837B; position: absolute; margin: 0px; left: 20px; justify-content: center; box-sizing: border-box; width: 350px; top: 792px"><span>© TIPAZO · Todos los derechos reservados</span></div></div>
+</body>
+</html>
