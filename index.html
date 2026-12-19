@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Crea tu propia fuente tipográfica a mano y descárgala en .otf" />
+    <meta name="theme-color" content="#F1F0EC" />
+    <title>Tipazo · Tu letra hecha fuente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;1,400&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Reenie+Beanie&family=Caveat:wght@600;700&display=swap"
+    />
+  </head>
+  <body>
+    <main class="intro">
+      <header class="intro__header">
+        <p class="intro__brand">Tipazo</p>
+        <h1 class="intro__title">Tu letra hecha fuente</h1>
+        <p class="intro__lead">
+          Tu letra siempre ha tenido estilo; ahora va a tener tipografía. Dibuja cada carácter y presume de tipazo en
+          cualquier app.
+        </p>
+      </header>
+
+      <section class="sheet intro__sheet">
+        <div class="sheet__holes" aria-hidden="true">
+          <span></span>
+          <span style="display: contents"><span class="sheet__slot"></span><span class="sheet__slot"></span></span>
+          <span></span>
+          <span style="display: contents"><span class="sheet__slot"></span><span class="sheet__slot"></span></span>
+          <span></span>
+        </div>
+        <div class="mono-label intro__sheet-label">Letra a letra</div>
+
+        <div
+          id="intro-stage"
+          class="intro__stage"
+          role="img"
+          aria-label="Animación: se dibuja Tipazo letra a letra y después se escribe Tipazo con la fuente"
+        ></div>
+
+        <div class="intro__actions">
+          <p class="mono-label intro__meta">99 caracteres · 10 minutos</p>
+          <!-- La pantalla de dibujo todavía no existe: ver design/pantallas/02-dibujar-vacio.html -->
+          <a class="button-primary" href="#dibujar">Empezar a dibujar <span aria-hidden="true">►</span></a>
+        </div>
+
+        <footer class="mono-label intro__footer">© Tipazo · Todos los derechos reservados</footer>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

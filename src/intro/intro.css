@@ -1,0 +1,175 @@
+.intro {
+  position: relative;
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.intro__header {
+  padding: 54px 20px 0;
+  min-height: 270px;
+}
+
+.intro__brand {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  font-style: italic;
+  color: var(--color-vermilion);
+}
+
+.intro__title {
+  margin: 20px 0 0;
+  font-size: 34px;
+  line-height: 1.12;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.intro__lead {
+  margin: 10px 0 24px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.intro__sheet {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.intro__sheet-label {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.intro__stage {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  margin: 1px 12px 0;
+}
+
+.intro__actions {
+  padding: 18px 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.intro__meta {
+  margin: 0;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro__footer {
+  height: 44px;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Animación --- */
+
+.intro-deck {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.intro-page {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-grid-bg);
+  background-image:
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: var(--grid-cell) var(--grid-cell);
+  background-position: -1px -1px;
+  box-shadow: 0 0 0 1px var(--color-grid-border);
+}
+
+.intro-page svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 210px;
+  height: 210px;
+  margin: -105px 0 0 -105px;
+  overflow: visible;
+}
+
+.intro-page path {
+  fill: none;
+  stroke: var(--color-vermilion);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.intro-ruled {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--color-sheet);
+  background-image: repeating-linear-gradient(180deg, transparent 0 98px, var(--color-ruled-line) 98px 99px);
+}
+
+.intro-ruled p {
+  margin: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 120px;
+  height: 99px;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 84px;
+  font-weight: 700;
+  line-height: 99px;
+  color: var(--color-vermilion);
+  white-space: nowrap;
+}
+
+.intro-ruled span {
+  color: transparent;
+}
+
+.intro-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 66px;
+  margin: 0 -12px 0 9px;
+  vertical-align: -2px;
+  background: var(--color-ink);
+  visibility: hidden;
+  animation: intro-blink 1s step-end infinite;
+}
+
+@keyframes intro-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.intro__stage.is-static .intro-page path {
+  stroke-dashoffset: 0;
+}
+
+.intro__stage.is-static .intro-cursor {
+  animation: none;
+}
