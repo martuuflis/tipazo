@@ -1,0 +1,19 @@
+{
+  "name": "tipazo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Crea tu propia fuente tipográfica a mano y descárgala en .otf",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}
