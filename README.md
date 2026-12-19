@@ -6,7 +6,7 @@ Tipazo es una web app que funciona entera en el navegador, sin cuentas ni backen
 
 **Web:** https://martuuflis.github.io/tipazo/
 
-> Estado: de momento solo está implementada la pantalla de intro. El resto del flujo está diseñado en [`design/`](design/).
+> El diseño y el comportamiento de referencia están en [`design/`](design/): `README.md` (aspecto) e `IMPLEMENTACION.md` (cómo funciona).
 
 ## Arrancar en local
 
@@ -26,11 +26,13 @@ Otros comandos:
 
 ## Estructura
 
-- `index.html`: la página de la app (de momento, la intro).
-- `src/styles/tokens.css`: colores, tipografías y medidas del diseño como variables CSS.
-- `src/styles/base.css`: estilos comunes (papel, hoja de anillas, botones).
-- `src/intro/`: la pantalla de intro y su animación.
-- `design/`: el diseño de referencia. Lee [`design/README.md`](design/README.md) para los requisitos del producto, el flujo y el estilo visual, y abre `design/pantallas/01-intro.html` para navegar las maquetas.
+- `index.html` y `src/main.ts`: arranque y navegación por hash (`#/`, `#/dibujar`, `#/probar`, `#/descarga`).
+- `src/app/`: juego de caracteres (99 por dibujar), estado y guardado del progreso en IndexedDB.
+- `src/screens/`: las pantallas (intro, dibujar, probar, descarga) y las hojas que suben (índice, cómo instalarla).
+- `src/font/`: generación de la fuente con [opentype.js](https://github.com/opentypejs/opentype.js) y [perfect-freehand](https://github.com/steveruizok/perfect-freehand): contornos, espaciado automático, letras acentuadas, ligaduras y vista previa con `FontFace`.
+- `src/ui/`: piezas comunes (hoja, barra «Listo» sobre el teclado, miniaturas de los trazos).
+- `src/styles/`: tokens de diseño como variables CSS y estilos.
+- `design/`: el diseño de referencia y las maquetas. Abre `design/pantallas/01-intro.html` para navegarlas.
 
 ## Publicación
 

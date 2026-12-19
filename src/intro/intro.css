@@ -1,15 +1,12 @@
 .intro {
-  position: relative;
-  min-height: 100dvh;
-  max-width: 480px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
 }
 
 .intro__header {
+  flex: none;
   padding: 54px 20px 0;
-  min-height: 270px;
+  min-height: 246px;
 }
 
 .intro__brand {
@@ -42,24 +39,15 @@
   min-height: 0;
 }
 
-.intro__sheet-label {
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-}
-
 .intro__stage {
   position: relative;
   flex: 1;
-  min-height: 260px;
+  min-height: 200px;
   margin: 1px 12px 0;
 }
 
 .intro__actions {
+  flex: none;
   padding: 18px 12px 0;
   display: flex;
   flex-direction: column;
@@ -74,9 +62,14 @@
   justify-content: center;
 }
 
+.intro__reset {
+  align-self: center;
+  min-height: 32px;
+}
+
 .intro__footer {
+  flex: none;
   height: 44px;
-  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -172,4 +165,27 @@
 
 .intro__stage.is-static .intro-cursor {
   animation: none;
+}
+
+/* Pantallas bajas (p. ej. iPhone SE): cabecera más compacta para que quepa la animación */
+@media (max-height: 720px) {
+  .intro__header {
+    min-height: 0;
+    padding-top: 28px;
+  }
+
+  .intro__title {
+    margin-top: 12px;
+    font-size: 30px;
+  }
+
+  .intro__lead {
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .intro__actions {
+    padding-top: 10px;
+    gap: 6px;
+  }
 }

@@ -1,0 +1,342 @@
+/* --- Estructura --- */
+#app {
+  position: relative;
+  max-width: 480px;
+  height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
+.app-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24px;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet__holes .sheet__slots {
+  width: auto;
+  height: auto;
+  background: none;
+  display: flex;
+  gap: 12px;
+}
+
+.sheet__holes .sheet__slots span {
+  width: 26px;
+}
+
+.sheet-label {
+  flex: none;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+.grid-paper {
+  --cell: var(--grid-cell);
+  background-color: var(--color-grid-bg);
+  background-image:
+    linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: 0 0;
+  border: 1px solid var(--color-grid-border);
+}
+
+.mono-label--ink {
+  color: var(--color-ink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row > * {
+  flex: 1;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* --- Botones y enlaces --- */
+button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button-primary {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  flex: none;
+}
+
+.button-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.button-secondary {
+  height: 54px;
+  padding: 0 18px;
+  border: 1px solid var(--color-button-secondary-border);
+  border-radius: 10px;
+  background: var(--color-button-secondary-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: var(--mono-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.button-secondary--split {
+  height: 48px;
+  padding: 0 14px;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.button-secondary--danger {
+  color: var(--color-vermilion);
+}
+
+.button-secondary:hover {
+  border-color: var(--color-text-mono);
+}
+
+.button-secondary:focus-visible,
+.link-mono:focus-visible,
+.hand-action:focus-visible,
+.index-cell:focus-visible,
+.stepper__btn:focus-visible,
+.segmented__item:focus-visible {
+  outline: 2px solid var(--color-vermilion);
+  outline-offset: 2px;
+}
+
+.link-mono {
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: var(--mono-tracking);
+  text-transform: uppercase;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.link-mono:hover {
+  color: var(--color-vermilion);
+}
+
+.link-mono:disabled {
+  color: #b9b2a9;
+  cursor: default;
+}
+
+.link-mono--small {
+  min-height: 0;
+  align-self: flex-start;
+}
+
+.meta-row {
+  flex: none;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meta-row--ink {
+  color: var(--color-ink);
+}
+
+/* Acciones escritas a mano dentro de la cuadrícula */
+.hand-action {
+  height: 44px;
+  padding: 0 6px;
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-note);
+  font-size: 26px;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.hand-action:disabled {
+  color: #b9b2a9;
+  cursor: default;
+}
+
+/* --- Hoja que sube (índice, instalar, confirmaciones) --- */
+.sheet-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+}
+
+.sheet-veil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  border: none;
+  padding: 0;
+  background: rgba(59, 54, 50, 0.06);
+  cursor: pointer;
+}
+
+.sheet-dialog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -10px 30px rgba(59, 54, 50, 0.16), 0 -1px 0 rgba(59, 54, 50, 0.06);
+  outline: none;
+  touch-action: pan-y;
+}
+
+.sheet-dialog__grab {
+  flex: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.sheet-dialog__content {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 20px 8px;
+}
+
+.sheet-dialog__title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.sheet-dialog__subtitle {
+  margin: 4px 0 12px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--color-text-tertiary);
+}
+
+.sheet-dialog__footer {
+  flex: none;
+  padding: 10px 20px 18px;
+}
+
+.confirm-body__text {
+  margin: 8px 0 4px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+/* --- Barra «Listo» encima del teclado --- */
+.keyboard-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 44px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: #eae7e2;
+  border-top: 1px solid var(--color-rule);
+}
+
+.keyboard-bar[hidden] {
+  display: none;
+}
+
+.keyboard-bar__done {
+  height: 44px;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: var(--mono-tracking);
+  text-transform: uppercase;
+  color: var(--color-vermilion);
+  cursor: pointer;
+}
+
+/* Miniaturas con el trazo de la persona */
+.glyph-svg {
+  display: block;
+  height: 100%;
+  width: auto;
+  overflow: visible;
+}
+
+.glyph-svg path {
+  fill: var(--color-vermilion);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+.sheet-dialog__footer > .button-secondary,
+.sheet-dialog__footer > .button-primary {
+  width: 100%;
+}
